@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamilselvan V — AI &amp; ML Engineer, Software Developer &amp; Backend Systems</title>
+  <meta name="description" content="Tamilselvan V — AI &amp; ML Engineer, Software Developer &amp; Backend Systems" />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            cyanAccent: '#38BDF8',
+            emeraldAccent: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Deep Obsidian Base & Interactive Constellation Backdrop */
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #constellation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Frosted Glass Bento Surface */
+    .glass-card {
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 40px -12px rgba(56, 189, 248, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Ambient Radial Glow Orbs */
+    .glow-orb-cyan {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(9, 9, 11, 0) 70%);
+    }
+
+    .glow-orb-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(9, 9, 11, 0) 70%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-300 relative">
+
+  <!-- Interactive Constellation Canvas & Ambient Glow Layers -->
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <div class="fixed -top-40 -left-32 w-[520px] h-[520px] glow-orb-cyan pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-40 w-[500px] h-[500px] glow-orb-emerald pointer-events-none z-0"></div>
+
+  <!-- 1. Top Floating Sticky Navbar -->
+  <header class="sticky top-0 z-40 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2">
+    <nav class="glass-card rounded-2xl px-3.5 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Left Brand Signature -->
+      <a href="#top" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 whitespace-nowrap">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center font-mono text-sky-400 font-semibold text-xs sm:text-sm group-hover:bg-sky-400/20 transition">
+          &lt;/&gt;
+        </span>
+        <span class="font-display font-bold text-sm sm:text-lg tracking-tight text-zinc-100 leading-none">
+          Tamilselvan<span class="text-sky-400">.dev</span>
+        </span>
+      </a>
+
+      <!-- Center Navigation Links (lg+ to prevent 768px tablet collisions) -->
+      <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400 shrink-0">
+        <a href="#about" class="hover:text-sky-400 transition whitespace-nowrap">About</a>
+        <a href="#projects" class="hover:text-sky-400 transition whitespace-nowrap">Projects</a>
+        <a href="#tech-stack" class="hover:text-sky-400 transition whitespace-nowrap">Tech Stack</a>
+        <a href="#credentials" class="hover:text-sky-400 transition whitespace-nowrap">Credentials</a>
+        <a href="#contact" class="hover:text-sky-400 transition whitespace-nowrap">Contact</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://github.com/tamilselvan-v07" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+           class="p-2 sm:p-2.5 rounded-xl bg-zinc-900/90 border border-white/10 text-zinc-300 hover:text-sky-400 hover:border-sky-400/40 transition shrink-0">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+        <a href="#contact"
+           class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-xs sm:text-sm hover:bg-sky-300 transition shadow-lg shadow-sky-400/20 whitespace-nowrap shrink-0">
+          <span class="sm:hidden">Connect</span>
+          <span class="hidden sm:inline">Let's Connect</span>
+        </a>
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="lg:hidden p-2 rounded-xl bg-zinc-900/90 border border-white/10 text-zinc-300 hover:text-sky-400 hover:border-sky-400/40 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile & Tablet Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-2 glass-card rounded-2xl p-3 flex-col gap-1 text-sm font-medium text-zinc-300">
+      <a href="#about" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-sky-400 transition">About</a>
+      <a href="#projects" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-sky-400 transition">Projects</a>
+      <a href="#tech-stack" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-sky-400 transition">Tech Stack</a>
+      <a href="#credentials" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-sky-400 transition">Credentials</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-sky-400 transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-24 space-y-24 sm:space-y-32">
+
+    <!-- 2. Split 2-Column Hero Section -->
+    <section class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column (lg:col-span-7) -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 sm:py-1.5 rounded-2xl sm:rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] sm:text-xs leading-snug max-w-full">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span>AI &amp; ML Engineer • Software Developer • Backend Systems • Continuous Learner</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight text-zinc-100 leading-[1.12]">
+          Hi, I’m <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">Tamilselvan V</span> — Building intelligent vision pipelines, scalable backends, and real-world software.
+        </h1>
+
+        <!-- Bio Paragraph -->
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          B.Tech Artificial Intelligence &amp; Data Science undergraduate at Kongu Engineering College (from Vellore, Tamil Nadu), focused on Data Structures &amp; Algorithms, Java, Python, SQL, and turning first-principles knowledge into working software.
+        </p>
+
+        <!-- Philosophy Quote Callout Box -->
+        <blockquote class="p-4 rounded-xl glass-card border-l-2 border-l-sky-400 font-mono text-xs sm:text-sm text-sky-300 max-w-2xl">
+          “I learn by understanding the fundamentals, then turn ideas into working AI and backend systems.”
+        </blockquote>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#projects"
+             class="px-5 py-3 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 transition shadow-lg shadow-sky-400/20 flex items-center gap-2">
+            <span>Explore Projects</span>
+            <span>↓</span>
+          </a>
+
+          <a href="https://github.com/tamilselvan-v07" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3 rounded-xl glass-card text-zinc-200 font-medium text-sm hover:text-sky-300 flex items-center gap-2">
+            <span>View GitHub</span>
+            <span class="font-mono text-xs text-zinc-400">/tamilselvan-v07</span>
+          </a>
+        </div>
+
+        <!-- Skill Pills -->
+        <div class="pt-2 flex flex-wrap gap-2 font-mono text-xs text-zinc-300">
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/10">AI &amp; Machine Learning</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/10">Java &amp; Spring Boot</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/10">Python, Flask &amp; SQL</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/10">DSA &amp; Problem Solving</span>
+        </div>
+      </div>
+
+      <!-- Right Column (lg:col-span-5 flex flex-col gap-6) -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Card 1: Developer Portrait & Identity Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 relative z-10">
+            <!-- Portrait Frame + 3 Social Icon Buttons -->
+            <div class="flex flex-col items-center gap-3.5 shrink-0">
+              <div class="relative">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl p-[2.5px] bg-gradient-to-br from-sky-400 via-cyan-300/70 to-emerald-400 shadow-xl shadow-sky-400/20">
+                  <div class="w-full h-full rounded-[14px] bg-zinc-950 overflow-hidden relative flex items-center justify-center">
+                    <img id="profile-photo"
+                         src="./tamilselvan.jpg"
+                         alt="Tamilselvan V"
+                         class="w-full h-full object-cover object-center scale-[1.22] origin-[32%_18%]"
+                         onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';" />
+
+                    <!-- Clean Vector Avatar Fallback -->
+                    <div id="profile-fallback" style="display: none;" class="w-full h-full flex-col items-center justify-center bg-gradient-to-b from-zinc-900 to-zinc-950 text-sky-400 p-2">
+                      <svg class="w-16 h-16 text-sky-400/90" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="23" r="11" stroke="currentColor" stroke-width="2.2" fill="rgba(56,189,248,0.12)" />
+                        <path d="M13 53C13 42.5066 21.5066 34 32 34C42.4934 34 51 42.5066 51 53" stroke="url(#avatarGrad)" stroke-width="2.4" stroke-linecap="round" />
+                        <defs>
+                          <linearGradient id="avatarGrad" x1="13" y1="34" x2="51" y2="53" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38BDF8" />
+                            <stop offset="1" stop-color="#10B981" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Corner HUD Brackets -->
+                <span class="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-sky-400 rounded-tl-sm pointer-events-none"></span>
+                <span class="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 border-emerald-400 rounded-br-sm pointer-events-none"></span>
+              </div>
+
+              <!-- 3 Clickable Frosted-Glass Social Icon Buttons -->
+              <div class="flex items-center justify-center gap-2.5">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/tamilselvan-v07"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="LinkedIn Profile"
+                   title="LinkedIn: linkedin.com/in/tamilselvan-v07"
+                   class="w-9 h-9 rounded-xl bg-zinc-900/90 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-sky-400 hover:border-sky-400/50 hover:bg-sky-400/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition duration-200">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                  </svg>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/tamilselvan-v07"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="GitHub Profile"
+                   title="GitHub: github.com/tamilselvan-v07"
+                   class="w-9 h-9 rounded-xl bg-zinc-900/90 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-sky-400 hover:border-sky-400/50 hover:bg-sky-400/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition duration-200">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+
+                <!-- Mail -->
+                <a href="mailto:tamilselvanv07.in@gmail.com"
+                   aria-label="Send Email"
+                   title="Email: tamilselvanv07.in@gmail.com"
+                   class="w-9 h-9 rounded-xl bg-zinc-900/90 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-emerald-400 hover:border-emerald-400/50 hover:bg-emerald-400/10 hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition duration-200">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Identity Metadata -->
+            <div class="min-w-0 flex-1 text-center sm:text-left space-y-2.5">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+                <h2 class="font-display font-bold text-xl sm:text-[22px] text-zinc-100 tracking-tight leading-tight whitespace-nowrap">
+                  Tamilselvan V
+                </h2>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-300 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  VERIFIED
+                </span>
+              </div>
+
+              <div class="space-y-1.5 pt-0.5 text-xs sm:text-[13px] text-zinc-300">
+                <p class="leading-snug">
+                  B.Tech AI &amp; Data Science • <span class="text-zinc-400">Kongu Engineering College</span>
+                </p>
+                <p class="flex items-center justify-center sm:justify-start gap-1.5 text-zinc-400 text-xs">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                  <span>Erode / Vellore, Tamil Nadu, India</span>
+                </p>
+              </div>
+
+              <div class="pt-1.5 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/10 font-mono text-[10px] text-zinc-300 whitespace-nowrap">AI &amp; ML</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/10 font-mono text-[10px] text-zinc-300 whitespace-nowrap">Software Dev</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/10 font-mono text-[10px] text-zinc-300 whitespace-nowrap">Backend</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/10 font-mono text-[10px] text-zinc-300 whitespace-nowrap">Continuous Learner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Resume Action Row -->
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
+            <a id="download-resume-btn"
+               href="./tamilselvan_v_resume.pdf"
+               download="Tamilselvan_V_Resume.pdf"
+               onclick="showToast('Downloading Tamilselvan_V_Resume.pdf...')"
+               class="w-full px-4 py-2.5 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-xs sm:text-[13px] hover:bg-sky-300 transition shadow-lg shadow-sky-400/20 flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+              <span>Download Resume</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: // Journey Vertical Timeline Card -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-white/10 shadow-xl">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-100 tracking-tight mb-6 flex items-center">
+            <span class="text-cyan-400 font-mono font-bold mr-2.5">//</span>Journey
+          </h3>
+
+          <div class="relative border-l border-cyan-500/25 ml-2 pl-6 space-y-6">
+            <!-- Milestone 1 -->
+            <div class="relative">
+              <span class="absolute -left-[30.5px] top-1 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.85)]" aria-hidden="true"></span>
+              <span class="block text-xs font-mono text-indigo-400 tracking-wide">2025 – 2029</span>
+              <h4 class="font-display text-base sm:text-lg font-bold text-zinc-100 mt-0.5 leading-snug">
+                B.Tech, AI &amp; Data Science
+              </h4>
+              <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                Kongu Engineering College, Erode.
+              </p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="relative">
+              <span class="absolute -left-[30.5px] top-1 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.85)]" aria-hidden="true"></span>
+              <span class="block text-xs font-mono text-indigo-400 tracking-wide">2026</span>
+              <h4 class="font-display text-base sm:text-lg font-bold text-zinc-100 mt-0.5 leading-snug">
+                Smart India Hackathon
+              </h4>
+              <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                Built SmartCrash 108, an AI-based emergency response system.
+              </p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="relative">
+              <span class="absolute -left-[30.5px] top-1 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.85)]" aria-hidden="true"></span>
+              <span class="block text-xs font-mono text-indigo-400 tracking-wide">Next</span>
+              <h4 class="font-display text-base sm:text-lg font-bold text-zinc-100 mt-0.5 leading-snug">
+                AI &amp; Backend Systems Engineer
+              </h4>
+              <p class="text-sm text-zinc-400 mt-1 leading-relaxed">
+                Building scalable ML pipelines and production software.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section: // About & Philosophy -->
+    <section id="about" class="space-y-8 scroll-mt-24">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// About &amp; Philosophy</p>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-zinc-100 tracking-tight">Building AI and Backend Systems</h2>
+      </div>
+
+      <!-- Full-Width Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Origin & Engineering Philosophy Card -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4">
+          <div class="space-y-3.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-sky-400/10 border border-sky-400/25 font-mono text-xs text-sky-300 leading-relaxed">
+              Vellore District → Kongu Engineering College, Erode
+            </span>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              I am a B.Tech AI &amp; Data Science student at Kongu Engineering College. I build projects that combine machine learning, Java and Python backend services, and practical web interfaces.
+            </p>
+          </div>
+          <blockquote class="p-3.5 rounded-xl bg-zinc-950/80 border-l-2 border-sky-400 font-mono text-xs sm:text-sm text-sky-300">
+            “I learn by understanding the fundamentals, then turn ideas into working AI and backend systems.”
+          </blockquote>
+        </div>
+
+        <!-- 3 Core Mindset Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+            <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display font-bold text-base text-zinc-100 leading-snug">Learning the Fundamentals</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                I study algorithms and system design to understand how each component works.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display font-bold text-base text-zinc-100 leading-snug">Disciplined Execution</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                I build through regular practice, testing ideas and collaborating on projects.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+            <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display font-bold text-base text-zinc-100 leading-snug">End-to-End Builder</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                I connect ML models and backend APIs to web applications and IoT prototypes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Section: // Featured Engineering Builds — Selected Projects & Systems -->
+    <section id="projects" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// Featured Engineering Builds</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-zinc-100 tracking-tight">Selected Projects &amp; Systems</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button onclick="filterProjects('all')" data-filter="all"
+                  class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs bg-sky-400 text-zinc-950 font-semibold transition">
+            All (4)
+          </button>
+          <button onclick="filterProjects('ai')" data-filter="ai"
+                  class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs glass-card text-zinc-300 hover:text-sky-300 transition">
+            AI &amp; ML
+          </button>
+          <button onclick="filterProjects('web')" data-filter="web"
+                  class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs glass-card text-zinc-300 hover:text-sky-300 transition">
+            Software &amp; Backend
+          </button>
+          <button onclick="filterProjects('iot')" data-filter="iot"
+                  class="filter-btn px-3.5 py-2 rounded-xl font-mono text-xs glass-card text-zinc-300 hover:text-sky-300 transition">
+            IoT &amp; Systems
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Bento Grid Container -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-6 gap-5"></div>
+    </section>
+
+    <!-- 5. Section: // Core Capabilities — Technical Skills -->
+    <section id="tech-stack" class="space-y-8 scroll-mt-24">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// Core Capabilities</p>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-zinc-100 tracking-tight">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1: AI & Machine Learning -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-zinc-100">AI &amp; Machine Learning</h3>
+            </div>
+            <span class="font-mono text-xs text-sky-400">01</span>
+          </div>
+          <p class="text-sm text-zinc-400">Developing machine learning models, computer vision pipelines and data preprocessing workflows.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">PyTorch</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">OpenCV</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Scikit-learn</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Python</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Backend Systems & APIs -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                <i data-lucide="server" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-zinc-100">Backend Systems &amp; APIs</h3>
+            </div>
+            <span class="font-mono text-xs text-emerald-400">02</span>
+          </div>
+          <p class="text-sm text-zinc-400">Building REST APIs and web services with Java and Python, with relational data stored in MySQL.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Java</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Spring Boot</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Flask API</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">MySQL / SQL</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Core CS & Problem Solving -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-zinc-100">Core CS &amp; Problem Solving</h3>
+            </div>
+            <span class="font-mono text-xs text-sky-400">03</span>
+          </div>
+          <p class="text-sm text-zinc-400">Practicing data structures, algorithms and object-oriented programming to solve problems and improve code.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Data Structures &amp; Algorithms</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Java</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">C</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Web Interfaces & Embedded IoT -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-zinc-100">Web Interfaces &amp; Embedded IoT</h3>
+            </div>
+            <span class="font-mono text-xs text-emerald-400">04</span>
+          </div>
+          <p class="text-sm text-zinc-400">Creating web interfaces, map-based applications and dashboards for connected-device telemetry.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">React</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">TypeScript</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">HTML / CSS / JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">PHP</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">ESP32</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">Leaflet.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 font-mono text-xs text-zinc-200">React Three Fiber</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Section: // get in touch — Contact -->
+    <section id="contact" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// GET IN TOUCH</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-zinc-100 tracking-tight">
+            Let’s build something.
+          </h2>
+        </div>
+
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-2xl sm:rounded-xl bg-sky-400/10 border border-sky-400/25 font-mono text-[11px] sm:text-xs text-sky-300 leading-snug self-start md:self-auto max-w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>Available for Internships • AI/ML &amp; Backend Collaborations</span>
+        </span>
+      </div>
+
+      <!-- Single Unified Frosted-Glass Bento Box -->
+      <div class="glass-card bg-[#0B0F17]/90 border border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column (lg:col-span-7): Send a Direct Message Form -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-100">Send a Direct Message</h3>
+                </div>
+                <span class="font-mono text-xs text-sky-400">01</span>
+              </div>
+
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Open to internships, collaborations, and conversations about AI, data, and software.
+              </p>
+            </div>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="space-y-1.5">
+                  <label for="contact-name" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                    NAME
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    class="w-full bg-zinc-950/90 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none transition"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                    EMAIL
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full bg-zinc-950/90 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none transition"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                  MESSAGE
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="What would you like to discuss?"
+                  class="w-full bg-zinc-950/90 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-400 focus:outline-none transition resize-y"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-sky-400 hover:bg-sky-300 text-zinc-950 font-semibold text-sm rounded-xl py-3 transition shadow-lg shadow-sky-400/20 cursor-pointer"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column (lg:col-span-5): Direct Channels & Handles -->
+          <div class="lg:col-span-5 pt-6 border-t border-white/10 lg:pt-0 lg:border-t-0 lg:border-l lg:border-white/10 lg:pl-8 space-y-6">
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Reach out directly via email, connect on LinkedIn or GitHub, or copy any handle in one click.
+            </p>
+
+            <!-- Interactive Contact Rows with One-Click Copy & Direct Open Actions -->
+            <div class="space-y-3">
+              <!-- Email Row -->
+              <div class="px-4 py-3.5 rounded-xl bg-zinc-950/90 border border-white/10 hover:border-emerald-400/40 transition space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400">Email</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="copyText('tamilselvanv07.in@gmail.com', 'Email copied to clipboard!')"
+                      class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 font-mono text-[11px] text-zinc-300 hover:text-emerald-300 hover:border-emerald-400/40 transition whitespace-nowrap"
+                    >
+                      Copy
+                    </button>
+                    <a
+                      href="mailto:tamilselvanv07.in@gmail.com"
+                      aria-label="Open Email Client"
+                      class="px-2.5 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/30 font-mono text-[11px] text-emerald-300 hover:bg-emerald-400 hover:text-zinc-950 transition whitespace-nowrap"
+                    >
+                      Open ↗
+                    </a>
+                  </div>
+                </div>
+                <span class="block font-mono text-xs sm:text-[13px] text-zinc-200 break-all">tamilselvanv07.in@gmail.com</span>
+              </div>
+
+              <!-- GitHub Row -->
+              <div class="px-4 py-3.5 rounded-xl bg-zinc-950/90 border border-white/10 hover:border-sky-400/40 transition space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-sky-400">GitHub</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="copyText('https://github.com/tamilselvan-v07', 'GitHub URL copied!')"
+                      class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 font-mono text-[11px] text-zinc-300 hover:text-sky-300 hover:border-sky-400/40 transition whitespace-nowrap"
+                    >
+                      Copy
+                    </button>
+                    <a
+                      href="https://github.com/tamilselvan-v07"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open GitHub Profile"
+                      class="px-2.5 py-1 rounded-lg bg-sky-400/10 border border-sky-400/30 font-mono text-[11px] text-sky-300 hover:bg-sky-400 hover:text-zinc-950 transition whitespace-nowrap"
+                    >
+                      Open ↗
+                    </a>
+                  </div>
+                </div>
+                <span class="block font-mono text-xs sm:text-[13px] text-zinc-200 break-all">github.com/tamilselvan-v07</span>
+              </div>
+
+              <!-- LinkedIn Row -->
+              <div class="px-4 py-3.5 rounded-xl bg-zinc-950/90 border border-white/10 hover:border-sky-400/40 transition space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-sky-400">LinkedIn</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="copyText('https://www.linkedin.com/in/tamilselvan-v07', 'LinkedIn URL copied!')"
+                      class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 font-mono text-[11px] text-zinc-300 hover:text-sky-300 hover:border-sky-400/40 transition whitespace-nowrap"
+                    >
+                      Copy
+                    </button>
+                    <a
+                      href="https://www.linkedin.com/in/tamilselvan-v07"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open LinkedIn Profile"
+                      class="px-2.5 py-1 rounded-lg bg-sky-400/10 border border-sky-400/30 font-mono text-[11px] text-sky-300 hover:bg-sky-400 hover:text-zinc-950 transition whitespace-nowrap"
+                    >
+                      Open ↗
+                    </a>
+                  </div>
+                </div>
+                <span class="block font-mono text-xs sm:text-[13px] text-zinc-200 break-all">linkedin.com/in/tamilselvan-v07</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono text-center sm:text-left">
+      <p>© 2026 Tamilselvan V — AI &amp; ML Engineer • Software Developer • Backend Systems.</p>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2.5">
+        <a href="https://www.linkedin.com/in/tamilselvan-v07" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition whitespace-nowrap">LinkedIn</a>
+        <a href="https://github.com/tamilselvan-v07" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition whitespace-nowrap">GitHub</a>
+        <a href="mailto:tamilselvanv07.in@gmail.com" class="hover:text-emerald-400 transition whitespace-nowrap">Email</a>
+        <a href="#top" class="hover:text-sky-400 transition whitespace-nowrap">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. Interactive Architecture Inspection Modal -->
+  <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[88dvh] overflow-y-auto p-5 sm:p-7 border border-sky-400/30 shadow-2xl space-y-5 relative">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-category" class="font-mono text-xs text-sky-400 uppercase tracking-wider"></span>
+          <h3 id="modal-title" class="font-display font-bold text-2xl text-zinc-100 mt-1"></h3>
+        </div>
+        <button onclick="closeArchModal()" aria-label="Close modal"
+                class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-zinc-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Problem Statement -->
+      <div class="space-y-1.5">
+        <h4 class="font-mono text-xs text-sky-400 uppercase tracking-wider">Problem Statement</h4>
+        <p id="modal-problem" class="text-sm text-zinc-300 leading-relaxed"></p>
+      </div>
+
+      <!-- System Architecture Pipeline -->
+      <div class="space-y-2.5 bg-zinc-950/80 p-4 rounded-xl border border-white/10">
+        <h4 class="font-mono text-xs text-emerald-400 uppercase tracking-wider">System Architecture Pipeline</h4>
+        <ul id="modal-steps" class="space-y-2 text-xs sm:text-sm text-zinc-300 list-disc list-inside"></ul>
+      </div>
+
+      <!-- Key Outcome -->
+      <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+        <span class="font-mono text-xs text-emerald-300 font-semibold">Key Outcome: </span>
+        <span id="modal-outcome" class="text-xs sm:text-sm text-zinc-200"></span>
+      </div>
+
+      <!-- Core Stack & Links -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        <div id="modal-links" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-4 sm:right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-emerald-400/40 text-zinc-100 shadow-2xl font-mono text-xs">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // 1. Projects Data
+    const projectsData = [
+      {
+        id: 'lung-cancer',
+        title: 'Lung Cancer Prediction',
+        category: 'ai',
+        categoryLabel: 'AI & Healthcare Systems',
+        span: 'md:col-span-3',
+        summary: 'End-to-end multi-modal clinical risk & chest CT scan classification system powered by Python ML, a RESTful Flask inference API, and a Java Spring Boot web portal.',
+        problem: 'Evaluating clinical risk biomarkers and radiological CT scans separately can lead to missed early-stage pulmonary anomalies and delayed diagnostic triage.',
+        architecture: [
+          'Input & Preprocessing Layer: Cleans and normalizes structured patient risk factors (tabular biomarkers) alongside uploaded chest CT scan images.',
+          'Dual-Branch ML Inference Engine: Python pipeline combining tabular risk classification and CT image analysis served via a low-latency Flask REST API.',
+          'Spring Boot Application Layer: Java backend managing case submission, API orchestration, structured results storage, and clean diagnostic risk visualization.'
+        ],
+        outcome: 'Unifies clinical data and medical imaging into a single automated risk assessment workflow built on a decoupled Python + Java microservice stack.',
+        tags: ['Python', 'Flask API', 'Java', 'Spring Boot', 'ML / CT Classification'],
+        github: 'https://github.com/tamilselvan-v07',
+        live: 'https://lung-cancer-prediction-system-gdiq.onrender.com/'
+      },
+      {
+        id: 'medpulse',
+        title: 'MedPulse TN',
+        category: 'web',
+        categoryLabel: 'Software & Backend Systems',
+        span: 'md:col-span-3',
+        summary: 'Real-time physical doctor availability and blood bank geolocation platform focused on Erode district using Leaflet maps and HTML5 Geolocation.',
+        problem: 'Patients in Erode district often travel long distances to clinics only to discover that consulting doctors are unavailable or required blood stocks are depleted.',
+        architecture: [
+          'Geospatial Discovery: HTML5 Geolocation API paired with interactive Leaflet.js map layers to pinpoint nearby clinics and blood banks across Erode.',
+          'Live Doctor Status Feed: Real-time physical consultation availability status so patients verify presence before travelling.',
+          'Blood Inventory Tracker: Live blood-group stock levels with low-inventory alerts and outpatient queue visibility.'
+        ],
+        outcome: 'Reduces unnecessary patient travel and streamlines emergency blood bank and clinic discovery across Erode district.',
+        tags: ['JavaScript', 'Leaflet.js', 'HTML5 Geolocation', 'Backend Logic'],
+        github: 'https://github.com/tamilselvan-v07',
+        live: null
+      },
+      {
+        id: 'smartcrash',
+        title: 'SmartCrash OS / SmartCrash 108',
+        category: 'iot',
+        categoryLabel: 'Connected Mobility & IoT',
+        span: 'md:col-span-3',
+        summary: 'Connected vehicle crash detection and AI-based emergency response platform built with React and TypeScript.',
+        problem: 'Delayed accident reporting during severe road collisions costs critical emergency response minutes.',
+        architecture: [
+          'Telemetry Ingestion: Continuous inertial and impact sensor monitoring to detect high-G collision events.',
+          'Automated Alert Dispatch: Instant GPS coordinate and severity transmission to emergency responders.',
+          'Command Interface: Real-time React & TypeScript mobile web dashboard with countdown and responder tracking.'
+        ],
+        outcome: 'Built for Smart India Hackathon to automate crash detection and accelerate 108 emergency dispatch.',
+        tags: ['React', 'TypeScript', 'IoT Telemetry', 'AI Response'],
+        github: 'https://github.com/tamilselvan-v07',
+        live: null
+      },
+      {
+        id: 'soulscript',
+        title: 'SoulScript',
+        category: 'web',
+        categoryLabel: 'Software & Web Application',
+        span: 'md:col-span-3',
+        summary: 'Interactive Five-Factor Model personality analysis web application built with PHP, HTML, and CSS and deployed live on Netlify.',
+        problem: 'Translating structured psychometric trait assessments into an intuitive, accessible web experience for students.',
+        architecture: [
+          'Interactive Questionnaire Engine: Evaluates Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.',
+          'Trait Scoring Logic: Computes normalized Big Five trait profiles with clear behavioral summaries.',
+          'Live Web Deployment: Clean responsive frontend hosted on Netlify.'
+        ],
+        outcome: 'Foundational end-to-end web application deployed live in production at soulscript-kec.netlify.app.',
+        tags: ['PHP', 'HTML5', 'CSS3', 'JavaScript'],
+        github: 'https://github.com/tamilselvan-v07',
+        live: 'https://soulscript-kec.netlify.app'
+      }
+    ];
+
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(project => {
+        const spanClass = filter === 'all'
+          ? project.span
+          : (filtered.length === 1 ? 'md:col-span-6' : 'md:col-span-3');
+        return `
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5 ${spanClass}">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">
+                  ${project.categoryLabel}
+                </span>
+                ${project.live ? `
+                  <a href="${project.live}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/10 border border-emerald-400/30 font-mono text-[11px] text-emerald-300 hover:bg-emerald-400/20 transition">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Live App ↗
+                  </a>
+                ` : ''}
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-zinc-100 tracking-tight">
+                ${project.title}
+              </h3>
+
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                ${project.summary}
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-md bg-zinc-900/90 border border-white/10 font-mono text-[11px] text-zinc-300">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                <button onclick="openArchModal('${project.id}')"
+                        class="px-3.5 py-2 rounded-xl bg-sky-400/10 border border-sky-400/30 text-sky-300 font-mono text-xs font-medium hover:bg-sky-400 hover:text-zinc-950 transition">
+                  Inspect Architecture
+                </button>
+                <a href="${project.github}" target="_blank" rel="noopener noreferrer"
+                   class="font-mono text-xs text-zinc-400 hover:text-zinc-100 transition">
+                  Source Code →
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl font-mono text-xs bg-sky-400 text-zinc-950 font-semibold transition';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl font-mono text-xs glass-card text-zinc-300 hover:text-sky-300 transition';
+        }
+      });
+      renderProjects(category);
+    }
+
+    // 2. Architecture Inspection Modal Handlers
+    function openArchModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-category').textContent = project.categoryLabel;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-problem').textContent = project.problem;
+      document.getElementById('modal-outcome').textContent = project.outcome;
+
+      document.getElementById('modal-steps').innerHTML = project.architecture
+        .map(step => `<li class="leading-relaxed">${step}</li>`)
+        .join('');
+
+      document.getElementById('modal-tags').innerHTML = project.tags
+        .map(t => `<span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 font-mono text-[11px] text-zinc-300">${t}</span>`)
+        .join('');
+
+      let linksHtml = `
+        <a href="${project.github}" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-white/15 text-xs font-mono text-zinc-200 hover:border-sky-400/40 transition">
+          GitHub ↗
+        </a>
+      `;
+      if (project.live) {
+        linksHtml += `
+          <a href="${project.live}" target="_blank" rel="noopener noreferrer"
+             class="px-3.5 py-2 rounded-xl bg-emerald-400 text-zinc-950 text-xs font-mono font-semibold hover:bg-emerald-300 transition">
+            Live Demo ↗
+          </a>
+        `;
+      }
+      document.getElementById('modal-links').innerHTML = linksHtml;
+
+      const modal = document.getElementById('arch-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArchModal() {
+      const modal = document.getElementById('arch-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      menu.classList.toggle('flex', isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!menu || !btn) return;
+      menu.classList.add('hidden');
+      menu.classList.remove('flex');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.getElementById('arch-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeArchModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeArchModal();
+        closeMobileMenu();
+      }
+    });
+
+    // 3. Clipboard Copy & Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyText(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (err) {
+        showToast('Unable to copy text');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 3A. Contact Form & Direct Call Handlers
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      showToast('Opening email client with your message...');
+      window.location.href = `mailto:tamilselvanv07.in@gmail.com?subject=${subject}&body=${body}`;
+      event.target.reset();
+    }
+
+    function handleDirectCall(event) {
+      const href = event.currentTarget.getAttribute('href');
+      if (!href || href === 'tel:+91') {
+        event.preventDefault();
+        copyText('tamilselvanv07.in@gmail.com', 'Update tel:+91 in index.html or email copied!');
+      }
+    }
+
+    // 3B. Resume Download Handler removed — button links directly to ./tamilselvan_v_resume.pdf
+
+    // 4. Interactive Rotating & Randomized Constellation Background Canvas
+    function initConstellationCanvas() {
+      const canvas = document.getElementById('constellation-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      const mouse = { x: null, y: null, radius: 165 };
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.max(55, Math.min(75, Math.floor((width * height) / 19500)));
+        if (nodes.length === 0) {
+          createNodes(targetCount);
+        } else {
+          while (nodes.length < targetCount) {
+            nodes.push(createSingleNode());
+          }
+          if (nodes.length > targetCount) {
+            nodes.length = targetCount;
+          }
+        }
+      }
+
+      function createSingleNode() {
+        const isEmerald = Math.random() < 0.16;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          angularVel: (Math.random() - 0.5) * 0.00055,
+          radius: Math.random() * 1.6 + 1.3,
+          pulsePhase: Math.random() * Math.PI * 2,
+          color: isEmerald ? '16, 185, 129' : '56, 189, 248',
+          hex: isEmerald ? '#10B981' : '#38BDF8'
+        };
+      }
+
+      function createNodes(count) {
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push(createSingleNode());
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width / 2;
+        const cy = height / 2;
+        const baseRotationSpeed = 0.00038;
+        const maxLinkDist = width < 640 ? 125 : 165;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+
+          const relX = n.x - cx;
+          const relY = n.y - cy;
+          const stepAngle = baseRotationSpeed + n.angularVel;
+          const cosA = Math.cos(stepAngle);
+          const sinA = Math.sin(stepAngle);
+
+          n.x = cx + (relX * cosA - relY * sinA) + n.vx;
+          n.y = cy + (relX * sinA + relY * cosA) + n.vy;
+
+          n.vx += (Math.random() - 0.5) * 0.012;
+          n.vy += (Math.random() - 0.5) * 0.012;
+          n.vx = Math.max(-0.55, Math.min(0.55, n.vx));
+          n.vy = Math.max(-0.55, Math.min(0.55, n.vy));
+
+          const pad = 60;
+          if (n.x < -pad) n.x = width + pad;
+          if (n.x > width + pad) n.x = -pad;
+          if (n.y < -pad) n.y = height + pad;
+          if (n.y > height + pad) n.y = -pad;
+
+          n.pulsePhase += 0.025;
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+
+            if (dist < maxLinkDist) {
+              const alpha = (1 - dist / maxLinkDist) * 0.28;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(${a.color}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+            if (mDist < mouse.radius) {
+              const mAlpha = (1 - mDist / mouse.radius) * 0.42;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${mAlpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const glowRadius = n.radius + Math.sin(n.pulsePhase) * 0.35;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, Math.max(1, glowRadius), 0, Math.PI * 2);
+          ctx.fillStyle = n.hex;
+          ctx.shadowColor = n.hex;
+          ctx.shadowBlur = 9;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resizeCanvas();
+      animate();
+    }
+
+    // Initialize on Window Load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      initConstellationCanvas();
+      renderProjects('all');
+    });
+  </script>
+</body>
+</html>
