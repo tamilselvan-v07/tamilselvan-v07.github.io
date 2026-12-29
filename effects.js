@@ -34,6 +34,82 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
+     0B. 7-Second Intro Loading Screen (1% -> 100%)
+     ------------------------------------------------------------------------ */
+  function initIntroLoader() {
+    const loader = document.getElementById('intro-loader');
+    const pctEl = document.getElementById('intro-pct');
+    const pctLine = document.getElementById('intro-pct-line');
+    const segsWrap = document.getElementById('intro-segments');
+    if (!loader || !pctEl || !segsWrap) return;
+
+    const totalSegs = 16;
+    const segColors = [];
+    for (let i = 0; i < totalSegs; i++) {
+      const t = i / (totalSegs - 1);
+      // Smoothly transition from cyan (#0EA5E9) -> emerald/green (#22C55E)
+      const r = Math.round(14 + (34 - 14) * t);
+      const g = Math.round(165 + (197 - 165) * t);
+      const b = Math.round(233 + (94 - 233) * t);
+      segColors.push({
+        solid: `rgb(${r}, ${g}, ${b})`,
+        glow: `rgba(${r}, ${g}, ${b}, 0.55)`,
+      });
+    }
+
+    segsWrap.innerHTML = segColors
+      .map(
+        (c) =>
+          `<span class="intro-seg" style="--seg-color:${c.solid};--seg-glow:${c.glow};"></span>`
+      )
+      .join('');
+
+    const segEls = Array.from(segsWrap.children);
+
+    const finish = () => {
+      loader.classList.add('is-done');
+      document.body.classList.remove('is-loading');
+      window.setTimeout(() => {
+        loader.style.display = 'none';
+      }, 700);
+    };
+
+    if (prefersReducedMotion()) {
+      pctEl.textContent = '100%';
+      if (pctLine) pctLine.style.transform = 'scaleX(1)';
+      segEls.forEach((el) => el.classList.add('is-on'));
+      window.setTimeout(finish, 200);
+      return;
+    }
+
+    const durationMs = 7000;
+    const start = performance.now();
+
+    function step(now) {
+      const elapsed = now - start;
+      const ratio = Math.min(1, elapsed / durationMs);
+      const pct = Math.max(1, Math.min(100, Math.round(1 + ratio * 99)));
+      pctEl.textContent = pct + '%';
+      if (pctLine) {
+        pctLine.style.transform = `scaleX(${Math.max(0.05, ratio).toFixed(3)})`;
+      }
+
+      const activeCount = Math.round(ratio * totalSegs);
+      for (let i = 0; i < totalSegs; i++) {
+        segEls[i].classList.toggle('is-on', i < activeCount);
+      }
+
+      if (ratio < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        window.setTimeout(finish, 250);
+      }
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
+  /* ------------------------------------------------------------------------
      1. Spark & Lightning Cursor Trail
      ------------------------------------------------------------------------ */
   function initSparkCursor() {
@@ -547,6 +623,7 @@
   }
 
   function initAll() {
+    initIntroLoader();
     initSparkCursor();
     initHangingFrame();
     initToolkitMarquee();

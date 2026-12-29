@@ -103,7 +103,26 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-400/25 selection:text-sky-300 relative">
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-300 relative is-loading">
+
+  <!-- 0. 7-Second Intro Loading Screen -->
+  <div id="intro-loader" class="intro-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="intro-loader-inner">
+      <div class="intro-avatar-ring">
+        <img src="./assets/tamilselvan.jpg" alt="Tamilselvan V" class="intro-avatar-img" />
+      </div>
+      <h1 class="intro-name">Tamilselvan V</h1>
+      <p class="intro-subtitle">Portfolio</p>
+
+      <div class="intro-bar-wrap" aria-hidden="true">
+        <div class="intro-pct-zone">
+          <span id="intro-pct" class="intro-pct">1%</span>
+          <div id="intro-pct-line" class="intro-pct-line"></div>
+        </div>
+        <div id="intro-segments" class="intro-segments"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Interactive Constellation Canvas & Ambient Glow Layers -->
   <canvas id="constellation-canvas" aria-hidden="true"></canvas>

@@ -1,9 +1,146 @@
 /* ==========================================================================
    Portfolio Interactive Effects:
+   0. 7-Second Intro Loading Screen
    1. Spark Cursor (Canvas trail, lightning bolts & click ripple)
    2. Hanging Portrait Frame (Pendulum rig, strings & glare)
    3. Infinite Dual-Row Tech Arsenal Marquee
    ========================================================================== */
+
+/* ---------- 0. Intro Loading Screen ---------- */
+body.is-loading {
+  overflow: hidden;
+}
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #030305;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+}
+
+.intro-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.intro-avatar-ring {
+  width: 7.25rem;
+  height: 7.25rem;
+  padding: 3px;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #38bdf8, #22d3ee 50%, #10b981);
+  box-shadow:
+    0 0 32px rgba(56, 189, 248, 0.3),
+    0 0 60px rgba(16, 185, 129, 0.14);
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+}
+
+.intro-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.32rem;
+  object-fit: cover;
+  object-position: center 18%;
+  transform: scale(1.2);
+  transform-origin: 32% 18%;
+  display: block;
+}
+
+.intro-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: -0.02em;
+  color: #f4f4f5;
+  line-height: 1.15;
+}
+
+.intro-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-top: 0.35rem;
+  margin-bottom: 2rem;
+}
+
+.intro-bar-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.intro-pct-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.5rem;
+  flex-shrink: 0;
+}
+
+.intro-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #e4e4e7;
+  margin-bottom: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-pct-line {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  transform-origin: left center;
+  transform: scaleX(0.05);
+  transition: transform 0.08s linear;
+}
+
+.intro-segments {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+}
+
+.intro-seg {
+  flex: 1;
+  height: 22px;
+  transform: skewX(-24deg);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.intro-seg.is-on {
+  background: var(--seg-color, #22c55e);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 12px var(--seg-glow, rgba(34, 197, 94, 0.55));
+}
 
 /* ---------- 1. Spark Cursor ---------- */
 .spark-cursor {
@@ -11,7 +148,7 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 150;
+  z-index: 250;
   pointer-events: none;
 }
 
@@ -36,7 +173,7 @@
   background-repeat: no-repeat;
   background-position: 0 0;
   pointer-events: none;
-  z-index: 160;
+  z-index: 260;
   opacity: 0;
   will-change: transform, filter, background-position;
 }
@@ -63,7 +200,7 @@
 .pf-ripple {
   position: fixed;
   pointer-events: none;
-  z-index: 155;
+  z-index: 255;
   border: 1.5px solid rgba(56, 189, 248, 0.72);
   border-radius: 9999px;
   width: 16px;
