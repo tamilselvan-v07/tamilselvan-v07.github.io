@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tamilselvan V — AI &amp; ML Engineer, Software Developer &amp; Backend Systems</title>
+  <title>Tamilselvan V</title>
+  <link rel="icon" type="image/jpeg" href="./assets/favicon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/favicon.jpg" />
   <meta name="description" content="Tamilselvan V — AI &amp; ML Engineer, Software Developer &amp; Backend Systems" />
 
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
@@ -35,6 +37,10 @@
 
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Interactive Effects Styles & Script -->
+  <link rel="stylesheet" href="./effects.css" />
+  <script src="./effects.js" defer></script>
 
   <style>
     /* Deep Obsidian Base & Interactive Constellation Backdrop */
@@ -101,11 +107,13 @@
 
   <!-- Interactive Constellation Canvas & Ambient Glow Layers -->
   <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <canvas id="spark-cursor" class="spark-cursor" aria-hidden="true"></canvas>
+  <div id="custom-pointer" class="custom-pointer" aria-hidden="true"></div>
   <div class="fixed -top-40 -left-32 w-[520px] h-[520px] glow-orb-cyan pointer-events-none z-0"></div>
   <div class="fixed top-1/3 -right-40 w-[500px] h-[500px] glow-orb-emerald pointer-events-none z-0"></div>
 
   <!-- 1. Top Floating Sticky Navbar -->
-  <header class="sticky top-0 z-40 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2">
+  <header class="sticky top-0 z-40 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-5 pb-2">
     <nav class="glass-card rounded-2xl px-3.5 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Left Brand Signature -->
       <a href="#top" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 whitespace-nowrap">
@@ -159,10 +167,10 @@
   </header>
 
   <!-- Main Content Container -->
-  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-24 space-y-24 sm:space-y-32">
+  <main id="top" class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-8 sm:pt-14 pb-24 space-y-24 sm:space-y-32">
 
     <!-- 2. Split 2-Column Hero Section -->
-    <section class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <section class="w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Left Column (lg:col-span-7) -->
       <div class="lg:col-span-7 space-y-6">
         <!-- Status Pill -->
@@ -220,15 +228,19 @@
           <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
 
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 relative z-10">
-            <!-- Portrait Frame + 3 Social Icon Buttons -->
+            <!-- Portrait Frame (click to open Hanging Frame Modal) + 3 Social Icon Buttons -->
             <div class="flex flex-col items-center gap-3.5 shrink-0">
-              <div class="relative">
-                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl p-[2.5px] bg-gradient-to-br from-sky-400 via-cyan-300/70 to-emerald-400 shadow-xl shadow-sky-400/20">
+              <button type="button"
+                      id="photo-trigger"
+                      aria-label="Open interactive portrait frame"
+                      title="Click to inspect portrait frame"
+                      class="relative group cursor-pointer focus:outline-none">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl p-[2.5px] bg-gradient-to-br from-sky-400 via-cyan-300/70 to-emerald-400 shadow-xl shadow-sky-400/20 group-hover:shadow-sky-400/40 transition">
                   <div class="w-full h-full rounded-[14px] bg-zinc-950 overflow-hidden relative flex items-center justify-center">
                     <img id="profile-photo"
-                         src="./tamilselvan.jpg"
+                         src="./assets/tamilselvan.jpg"
                          alt="Tamilselvan V"
-                         class="w-full h-full object-cover object-center scale-[1.22] origin-[32%_18%]"
+                         class="w-full h-full object-cover object-center scale-[1.22] origin-[32%_18%] group-hover:scale-[1.26] transition duration-300"
                          onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';" />
 
                     <!-- Clean Vector Avatar Fallback -->
@@ -250,7 +262,7 @@
                 <!-- Corner HUD Brackets -->
                 <span class="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-sky-400 rounded-tl-sm pointer-events-none"></span>
                 <span class="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 border-emerald-400 rounded-br-sm pointer-events-none"></span>
-              </div>
+              </button>
 
               <!-- 3 Clickable Frosted-Glass Social Icon Buttons -->
               <div class="flex items-center justify-center gap-2.5">
@@ -324,7 +336,7 @@
           <!-- Download Resume Action Row -->
           <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
             <a id="download-resume-btn"
-               href="./tamilselvan_v_resume.pdf"
+               href="./assets/tamilselvan_v_resume.pdf"
                download="Tamilselvan_V_Resume.pdf"
                onclick="showToast('Downloading Tamilselvan_V_Resume.pdf...')"
                class="w-full px-4 py-2.5 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-xs sm:text-[13px] hover:bg-sky-300 transition shadow-lg shadow-sky-400/20 flex items-center justify-center gap-2">
@@ -572,6 +584,27 @@
       </div>
     </section>
 
+    <!-- 6. Section: // Tech Arsenal — Infinite Dual-Row Marquee -->
+    <section id="tech-arsenal" class="arsenal space-y-4">
+      <p class="font-mono text-xs uppercase tracking-widest text-sky-400">// Engineering Stack</p>
+      <div class="arsenal-header">
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-zinc-100 tracking-tight uppercase">
+          Tech Arsenal.
+        </h2>
+        <button type="button" id="marquee-toggle" class="arsenal-pause-btn" aria-pressed="false">
+          Pause
+        </button>
+      </div>
+
+      <div class="marquee" aria-label="Core Technologies Row 1">
+        <div id="marquee-row-1" class="marquee-track"></div>
+      </div>
+
+      <div class="marquee rev" aria-label="Core Technologies Row 2">
+        <div id="marquee-row-2" class="marquee-track"></div>
+      </div>
+    </section>
+
     <!-- 7. Section: // get in touch — Contact -->
     <section id="contact" class="space-y-8 scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -756,7 +789,7 @@
 
   <!-- Footer -->
   <footer class="relative z-10 border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono text-center sm:text-left">
+    <div class="w-full max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono text-center sm:text-left">
       <p>© 2026 Tamilselvan V — AI &amp; ML Engineer • Software Developer • Backend Systems.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2.5">
         <a href="https://www.linkedin.com/in/tamilselvan-v-25444537a/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition whitespace-nowrap">LinkedIn</a>
@@ -766,6 +799,55 @@
       </div>
     </div>
   </footer>
+
+  <!-- 8.5 Interactive Hanging Portrait Frame Modal -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="glass-card rounded-2xl max-w-md w-full p-5 sm:p-7 border border-sky-400/30 shadow-2xl space-y-4 relative">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">Developer Portrait</span>
+          <h3 id="photo-modal-title" class="font-display font-bold text-xl text-zinc-100 mt-0.5">Tamilselvan V</h3>
+        </div>
+        <button type="button" id="photo-modal-close" aria-label="Close portrait modal"
+                class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center pb-2">
+        <div class="hang-rig">
+          <span class="hang-nail" aria-hidden="true"></span>
+          <div class="hang-swing" id="hangSwing">
+            <svg class="hang-strings" id="hangStrings" preserveAspectRatio="none" aria-hidden="true">
+              <line id="strL" />
+              <line id="strR" />
+            </svg>
+
+            <div class="hang-frame" id="hangFrame">
+              <span class="hang-ring hang-ring-l" aria-hidden="true"></span>
+              <span class="hang-ring hang-ring-r" aria-hidden="true"></span>
+              <div class="hang-photo">
+                <img id="modal-profile-photo"
+                     src="./assets/tamilselvan.jpg"
+                     alt="Tamilselvan V"
+                     draggable="false" />
+                <div class="hang-fade" aria-hidden="true"></div>
+                <div class="hang-glare" id="hangGlare" aria-hidden="true"></div>
+                <div class="hang-cap">
+                  <b>Tamilselvan V</b>
+                  <span>AI &amp; ML Engineer</span>
+                </div>
+              </div>
+            </div>
+            <div class="hang-shadow" aria-hidden="true"></div>
+          </div>
+          <span class="hang-hint mt-5">Drag or flick frame</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 9. Interactive Architecture Inspection Modal -->
   <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
